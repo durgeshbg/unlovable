@@ -1,18 +1,28 @@
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { useState } from "react"
 
 export function App() {
+  const [message, setMessage] = useState("")
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setMessage(e.target.value)
+  }
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="flex min-h-dvh gap-1 p-2">
+      <div className="w-1/3 border p-1">
+        <div className="flex gap-1">
+          <Input
+            value={message}
+            onChange={handleChange}
+            placeholder="Build a todo app..."
+          />
+          <Button>Submit</Button>
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+      </div>
+      <div className="w-2/3 border p-1">
+        <p>Content goes here</p>
       </div>
     </div>
   )

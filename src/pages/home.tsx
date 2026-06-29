@@ -1,49 +1,21 @@
 import { useQuery } from "@tanstack/react-query"
-import { Link } from "react-router-dom"
+import { Navigate } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { auth } from "@/lib/api/auth"
 import { getAuthToken } from "@/lib/auth-storage"
+import { LoadingPage } from "./loading"
 
 export function HomePage() {
   const hasToken = !!getAuthToken()
-  const { data: user, isLoading, isError, error } = useQuery(auth.me())
-
-  if (!hasToken) {
-    return (
-      <div className="mx-auto flex w-full max-w-sm flex-col gap-4 p-4">
-        <p className="text-sm text-muted-foreground">You are not signed in.</p>
-        <div className="flex gap-2">
-          <Button render={<Link to="/login" />} nativeButton={false}>
-            Login
-          </Button>
-          <Button
-            variant="outline"
-            render={<Link to="/register" />}
-            nativeButton={false}
-          >
-            Register
-          </Button>
-        </div>
-      </div>
-    )
-  }
+  const { data: user, isLoading } = useQuery(auth.me())
 
   if (isLoading) {
-    return <p className="p-4 text-sm text-muted-foreground">Loading...</p>
+    return <LoadingPage />
   }
 
-  if (isError || !user) {
-    return (
-      <div className="mx-auto flex w-full max-w-sm flex-col gap-4 p-4">
-        <p className="text-xs text-destructive">
-          {error?.message ?? "Could not load your account."}
-        </p>
-        <Button variant="outline" onClick={auth.logout}>
-          Clear session
-        </Button>
-      </div>
-    )
+  if (!hasToken || !user) {
+    return <Navigate to="/login" />
   }
 
   return (

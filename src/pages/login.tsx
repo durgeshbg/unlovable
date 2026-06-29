@@ -35,57 +35,60 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-4 p-4">
-      <h1 className="text-sm font-medium">Login</h1>
+    <div className="flex h-[calc(100vh-5rem)] w-full flex-col items-center justify-center">
+      {" "}
+      <div className="flex w-full max-w-sm flex-col gap-4 p-4">
+        <h1 className="text-sm font-medium">Login</h1>
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <div className="flex flex-col gap-1">
-          <label htmlFor="email" className="text-xs text-muted-foreground">
-            Email
-          </label>
-          <Input
-            id="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={!!fieldErrors.email}
-          />
-          {fieldErrors.email && (
-            <p className="text-xs text-destructive">{fieldErrors.email}</p>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="email" className="text-xs text-muted-foreground">
+              Email
+            </label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={!!fieldErrors.email}
+            />
+            {fieldErrors.email && (
+              <p className="text-xs text-destructive">{fieldErrors.email}</p>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="password" className="text-xs text-muted-foreground">
+              Password
+            </label>
+            <Input
+              id="password"
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              aria-invalid={!!fieldErrors.password}
+            />
+            {fieldErrors.password && (
+              <p className="text-xs text-destructive">{fieldErrors.password}</p>
+            )}
+          </div>
+
+          {login.error && (
+            <p className="text-xs text-destructive">{login.error.message}</p>
           )}
-        </div>
 
-        <div className="flex flex-col gap-1">
-          <label htmlFor="password" className="text-xs text-muted-foreground">
-            Password
-          </label>
-          <Input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            aria-invalid={!!fieldErrors.password}
-          />
-          {fieldErrors.password && (
-            <p className="text-xs text-destructive">{fieldErrors.password}</p>
-          )}
-        </div>
+          <Button type="submit" disabled={login.isPending}>
+            {login.isPending ? "Logging in..." : "Login"}
+          </Button>
+        </form>
 
-        {login.error && (
-          <p className="text-xs text-destructive">{login.error.message}</p>
-        )}
-
-        <Button type="submit" disabled={login.isPending}>
-          {login.isPending ? "Logging in..." : "Login"}
-        </Button>
-      </form>
-
-      <p className="text-xs text-muted-foreground">
-        No account?{" "}
-        <Link to="/register" className="text-foreground underline">
-          Register
-        </Link>
-      </p>
+        <p className="text-xs text-muted-foreground">
+          No account?{" "}
+          <Link to="/register" className="text-foreground underline">
+            Register
+          </Link>
+        </p>
+      </div>
     </div>
   )
 }

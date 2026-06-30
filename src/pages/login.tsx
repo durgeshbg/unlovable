@@ -35,8 +35,7 @@ export function LoginPage() {
   }
 
   return (
-    <div className="flex h-[calc(100vh-5rem)] w-full flex-col items-center justify-center">
-      {" "}
+    <div className="flex flex-1 w-full flex-col items-center justify-center">
       <div className="flex w-full max-w-sm flex-col gap-4 p-4">
         <h1 className="text-sm font-medium">Login</h1>
 
@@ -79,6 +78,16 @@ export function LoginPage() {
 
           <Button type="submit" disabled={login.isPending}>
             {login.isPending ? "Logging in..." : "Login"}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => {
+              setEmail("durgesh@mail.com")
+              setPassword("password")
+            }}
+          >
+            Test Credentials
           </Button>
         </form>
 

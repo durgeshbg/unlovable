@@ -42,7 +42,7 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col gap-4 p-4">
+    <div className="mx-auto flex flex-1 w-full max-w-sm flex-col justify-center gap-4 p-4">
       <h1 className="text-sm font-medium">Register</h1>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">

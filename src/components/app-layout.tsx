@@ -4,9 +4,9 @@ import { Navbar } from "@/components/navbar"
 
 export function AppLayout() {
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh w-full flex-col">
       <Navbar />
-      <main className="flex flex-1 flex-col">
+      <main className="flex w-full flex-1 flex-col">
         <Outlet />
       </main>
     </div>

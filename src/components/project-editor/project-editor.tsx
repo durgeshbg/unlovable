@@ -1,4 +1,4 @@
-import Editor from "@monaco-editor/react"
+import Editor, { type BeforeMount } from "@monaco-editor/react"
 import { useCallback, useMemo, useState } from "react"
 
 import type { ProjectFile } from "@/lib/sample-project"
@@ -12,6 +12,20 @@ const editorOptions = {
   scrollBeyondLastLine: false,
   automaticLayout: true,
   tabSize: 2,
+}
+
+const disableLanguageDiagnostics: BeforeMount = (monaco) => {
+  const diagnosticsOptions = {
+    noSemanticValidation: true,
+    noSyntaxValidation: true,
+  }
+
+  monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions(
+    diagnosticsOptions
+  )
+  monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions(
+    diagnosticsOptions
+  )
 }
 
 type ProjectEditorProps = {
@@ -86,6 +100,7 @@ const ProjectEditor = ({ files }: ProjectEditorProps) => {
             value={fileContents[activePath]}
             language={activeFile.language}
             theme={monacoTheme}
+            beforeMount={disableLanguageDiagnostics}
             onChange={handleEditorChange}
             options={editorOptions}
           />

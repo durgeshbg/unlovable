@@ -1,10 +1,10 @@
 import Editor, { type BeforeMount } from "@monaco-editor/react"
 import { useCallback, useMemo, useState } from "react"
 
-import type { ProjectFile } from "@/lib/sample-project"
 import { useResolvedTheme } from "@/hooks/useResolvedTheme"
 import FileTreeItem from "./file-tree-item"
 import { getFileTree } from "./helper"
+import type { ProjectFile } from "@/schemas/project"
 
 const editorOptions = {
   minimap: { enabled: false },

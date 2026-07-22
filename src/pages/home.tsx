@@ -8,12 +8,14 @@ import { Input } from "@/components/ui/input"
 import { auth } from "@/lib/api/auth"
 import { getAuthToken } from "@/lib/auth-storage"
 import { LoadingPage } from "./loading"
+import { project } from "@/lib/api/project"
 
 export function HomePage() {
   const hasToken = !!getAuthToken()
   const [message, setMessage] = useState("")
 
   const { data: user, isLoading } = useQuery(auth.me())
+  const { data: files, isFetching: isFilesFetching } = useQuery(project.files())
 
   if (isLoading) {
     return <LoadingPage />
@@ -36,7 +38,15 @@ export function HomePage() {
         </div>
       </div>
       <div className="flex h-[90vh] min-w-0 flex-1 overflow-hidden border">
-        <ProjectEditor files={[]} />
+        {isFilesFetching || !files ? (
+          <div className="flex h-full w-full items-center justify-center">
+            <span className="text-sm text-muted-foreground">
+              Loading files...
+            </span>
+          </div>
+        ) : (
+          <ProjectEditor files={files} />
+        )}
       </div>
     </div>
   )

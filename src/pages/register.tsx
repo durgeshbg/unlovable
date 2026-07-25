@@ -100,6 +100,17 @@ export function RegisterPage() {
         <Button type="submit" disabled={register.isPending}>
           {register.isPending ? "Creating account..." : "Register"}
         </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            setName("Durgesh")
+            setEmail("durgesh@mail.com")
+            setPassword("password")
+          }}
+        >
+          Test Credentials
+        </Button>
       </form>
 
       <p className="text-xs text-muted-foreground">
